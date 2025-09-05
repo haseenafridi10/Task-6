@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        input {
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+
+        input:focus {
+            outline: none;
+            border: 2px solid #007bff;
+        }
+
+        p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <form id="emailForm">
+        <input type="text" id="emailInput" placeholder="Enter your email">
+        <button type="submit">Submit</button>
+    </form>
+    </div>
+    <div class="error">
+    <p id="errorMsg" style="color: red; display: none;"></p>
+    </div>
+</body>
+<script>
+    const form = document.getElementById('emailForm');
+    const emailInput = document.getElementById('emailInput');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', (e) => {
+        if(!emailInput.value.includes('@')) {
+            e.preventDefault();
+            emailInput.style.border = '2px solid red';
+            errorMsg.style.display = 'block';
+            errorMsg.textContent = 'Please enter a valid email address.';
+        } 
+    });
+
+    emailInput.addEventListener('input', () => {
+        emailInput.style.border = '1px solid #ccc';
+        errorMsg.style.display = 'none';
+    })
+</script>
+</html>
